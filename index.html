@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My 2026 Ledger: what I put in, what came out, and a page for yours</title>
+<meta name="description" content="My year as a shop's ledger: what I put in on the left, what came out on the right. It does not balance, and that is the point. Then make your own in one tap: a page to share, a 2027 tracker to print, and 52 weekly check-ins for your calendar.">
+<meta name="theme-color" content="#a8192a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My 2026 Ledger: what I put in, what came out">
+<meta property="og:description" content="One builder's year in two columns, effort on the left, results on the right. Then make yours in one tap and leave with a page to share, a 2027 tracker to print and a weekly check-in.">
+<meta property="og:url" content="https://jatinahlawat01.github.io/year-2026-b/">
+<meta property="og:image" content="https://jatinahlawat01.github.io/year-2026-b/cover.png">
+<meta property="og:image:width" content="1800">
+<meta property="og:image:height" content="1200">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='2' width='22' height='28' rx='3' fill='%23a8192a'/%3E%3Crect x='5' y='2' width='4' height='28' fill='%237a0f1c'/%3E%3Crect x='12' y='11' width='11' height='2' fill='%23f4d48a'/%3E%3Crect x='12' y='16' width='8' height='2' fill='%23f4d48a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500&family=Instrument+Sans:wght@400;500;600;700&family=Kalam:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Visual idea: a red cloth ledger open on a marigold desk.
+   Cream paper with grain, ballpoint blue, a red margin rule, pencil notes, one inked stamp,
+   and a balance scale that tips as each line is posted. */
+:root{
+  --desk:#f3b33a; --desk-hi:#ffd77e; --desk-lo:#e39a22;
+  --cloth:#a8192a; --cloth-dk:#7a0f1c; --foil:#f2d08a;
+  --paper:#fdf8ec; --rule:#d6e0ee; --margin:#d9534b;
+  --ink:#1d3796; --text:#24170c; --soft:#6a5847; --pencil:#6d675f;
+  --ok:#1d7448; --warn:#94460a;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --hand:"Kalam","Segoe Print","Bradley Hand","Comic Sans MS",cursive;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .18  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --weave:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='6' height='6'><path d='M0 0h6v1H0zM0 3h6v1H0z' fill='%23000' fill-opacity='.07'/><path d='M0 0v6h1V0zM3 0v6h1V0z' fill='%23fff' fill-opacity='.05'/></svg>");
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(1100px 700px at 12% -10%,var(--desk-hi),transparent 62%),
+  radial-gradient(900px 640px at 105% 110%,var(--desk-lo),transparent 62%)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:var(--grain);opacity:.35;mix-blend-mode:multiply}
+main,header,footer{position:relative;z-index:1}
+img{max-width:100%;display:block}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-60px;background:#fff;padding:10px 14px;border-radius:8px;z-index:60;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.eyebrow{font-family:var(--mono);font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:#5b3607;margin:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 24px;border-radius:999px;border:0;background:var(--text);color:#fff8e7;font-weight:600;font-size:1rem;letter-spacing:.005em;text-decoration:none;transition:transform .18s var(--ease),box-shadow .18s var(--ease),background .18s;box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 10px 22px -12px rgba(40,20,0,.7)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.15) inset,0 14px 26px -12px rgba(40,20,0,.75)}
+.btn:active{transform:translateY(1px)}
+.btn.red{background:linear-gradient(180deg,#bf2234,var(--cloth));color:#fff}
+.btn.ghost{background:rgba(255,250,236,.5);color:var(--text);box-shadow:inset 0 0 0 1.5px rgba(36,23,12,.55)}
+.btn.ghost:hover{background:rgba(255,250,236,.85)}
+.btn.small{min-height:44px;padding:8px 18px;font-size:.95rem}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* ---------- first screen ---------- */
+.hero{min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:clamp(26px,5vh,64px) clamp(18px,5vw,72px)}
+.hero-in{width:100%;max-width:1200px;margin:0 auto;display:grid;gap:clamp(30px,5vw,80px);align-items:center}
+@media (min-width:900px){.hero-in{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(2.9rem,6.6vw,5.6rem);line-height:.94;letter-spacing:-.035em;margin:14px 0 0;text-wrap:balance}
+h1 em{font-style:italic;font-weight:500;color:var(--cloth);letter-spacing:-.02em}
+.lede{font-size:clamp(1.08rem,1.6vw,1.26rem);line-height:1.5;max-width:35rem;margin:18px 0 0;text-wrap:pretty}
+.two{display:flex;flex-wrap:wrap;gap:8px 20px;margin:18px 0 0;font-family:var(--hand);font-size:1.28rem;color:var(--ink)}
+.two span{display:inline-flex;align-items:center;gap:8px}
+.two i{font-style:normal;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;color:var(--margin);border:1.5px solid var(--margin);border-radius:4px;padding:1px 6px}
+.cta{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;margin-top:26px}
+.leave-h{margin:24px 0 0;font-size:.78rem;font-family:var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#5b3607}
+.leave{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0;padding:0;list-style:none}
+.leave li a{display:flex;align-items:center;gap:10px;text-decoration:none;background:rgba(255,250,236,.55);border-radius:12px;padding:8px 14px 8px 10px;font-size:.92rem;font-weight:500;color:#3d2810;box-shadow:inset 0 0 0 1px rgba(90,55,10,.15);transition:background .2s}
+.leave li a:hover{background:rgba(255,250,236,.9)}
+.leave svg{width:26px;height:26px;flex:none}
+.whois{margin:20px 0 0;font-size:.92rem;color:#4a3216}
+
+/* the closed ledger */
+.closed{justify-self:center;perspective:1700px;width:min(370px,74vw);background:none;border:0;padding:0;border-radius:8px 18px 18px 8px}
+.closed span{display:block}
+.closed .vol{position:relative;aspect-ratio:3/4;transform:rotateY(-16deg) rotateX(5deg) rotateZ(1deg);transform-style:preserve-3d;transition:transform .7s var(--ease)}
+.closed:hover .vol,.closed:focus-visible .vol{transform:rotateY(-7deg) rotateX(2deg)}
+.closed .pages{position:absolute;inset:7px 0 7px 10px;background:repeating-linear-gradient(90deg,#fffaf0 0 2px,#e6dbc0 2px 3px);border-radius:4px 14px 14px 4px;transform:translateZ(-16px);box-shadow:0 40px 60px -24px rgba(90,35,0,.6),0 12px 20px -10px rgba(90,35,0,.4)}
+.closed .face{position:absolute;inset:0;border-radius:6px 18px 18px 6px;background:var(--weave),radial-gradient(120% 90% at 28% 18%,rgba(255,255,255,.16),transparent 55%),radial-gradient(80% 60% at 80% 100%,rgba(0,0,0,.22),transparent 70%),var(--cloth);
+  box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.18),inset 22px 0 0 var(--cloth-dk),inset 24px 0 0 rgba(255,255,255,.1),inset 0 -3px 0 rgba(0,0,0,.2);
+  transform-origin:left center;transition:transform 1.05s cubic-bezier(.6,.05,.3,1);backface-visibility:hidden;display:grid;align-content:center;justify-items:center;text-align:center;padding:12% 11% 12% 19%;color:var(--foil)}
+.closed .frame{border:1.5px solid rgba(242,208,138,.75);border-radius:10px;padding:16% 8%;width:100%;display:grid;gap:12px;box-shadow:inset 0 0 0 5px var(--cloth),inset 0 0 0 6px rgba(242,208,138,.45)}
+.foil{background:linear-gradient(180deg,#fbe7b0 0%,#e2b25a 48%,#f6d995 52%,#c9933b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.closed .t1{font-family:var(--display);font-weight:900;font-size:clamp(2.1rem,6.4vw,3rem);line-height:1;letter-spacing:.04em}
+.closed .t2{font-family:var(--display);font-weight:700;font-size:clamp(1.5rem,4.2vw,2rem);letter-spacing:.32em;padding-left:.32em}
+.closed .t3{font-family:var(--mono);font-size:.76rem;letter-spacing:.22em;text-transform:uppercase;opacity:.9}
+.closed .t4{font-family:var(--hand);font-size:.95rem;opacity:.85}
+.closed .ribbon{position:absolute;left:80%;top:-3%;width:12px;height:15%;background:linear-gradient(90deg,#c98a0c,#eab432 45%,#c98a0c);transform:translateZ(2px);box-shadow:1px 2px 2px rgba(0,0,0,.25)}
+.closed .ribbon::after{content:"";position:absolute;left:0;bottom:-14px;width:12px;height:16px;background:#d99c1b;clip-path:polygon(0 0,100% 0,100% 100%,50% 62%,0 100%)}
+.closed.opening .face{transform:rotateY(-160deg)}
+.hint{display:block;text-align:center;margin-top:18px;font-family:var(--hand);font-size:1.05rem;color:#4a3216}
+
+/* ---------- the ledger ---------- */
+.section{padding:clamp(22px,4vh,48px) clamp(12px,4vw,56px) clamp(40px,7vh,80px)}
+.ledger-head{max-width:1180px;margin:0 auto 6px;display:grid;gap:8px 30px;align-items:end}
+@media (min-width:860px){.ledger-head{grid-template-columns:minmax(0,1fr) auto}}
+h2.big{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,3.8vw,3rem);line-height:1;letter-spacing:-.03em;margin:6px 0 0;text-wrap:balance}
+.ledger-head p.sub{margin:8px 0 0;max-width:34rem;color:#4a3216;font-size:1rem}
+
+/* balance scale */
+.scale{display:grid;grid-template-columns:auto 270px auto;align-items:end;gap:10px;justify-content:center;margin:0}
+.scale svg{width:270px;height:auto;display:block;overflow:visible}
+.scale .side{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:#4a3216;text-align:center;padding-bottom:6px;min-width:6.2rem;margin:0}
+.scale .side b{display:block;font-family:var(--display);font-weight:900;font-size:1.9rem;letter-spacing:-.02em;text-transform:none;line-height:1;color:var(--ink)}
+.scale .side.r b{color:var(--cloth)}
+.scale-cap{grid-column:1/-1;text-align:center;font-family:var(--hand);font-size:1.12rem;color:#3d2810;margin:0;min-height:1.6em}
+.scale .slip-in{fill:var(--ink)}
+.scale .slip-out{fill:var(--cloth)}
+.scale .slip-zero{fill:none;stroke:var(--cloth);stroke-width:1.4;stroke-dasharray:2 1.6}
+.scale .drop{animation:drop .55s cubic-bezier(.3,1.4,.5,1) both;transform-box:fill-box}
+@keyframes drop{from{transform:translateY(-26px);opacity:0}to{transform:none;opacity:1}}
+#panR{transition:opacity .5s}
+#panR.dim{opacity:.18}
+@media (max-width:859px){
+  .scale-wrap{position:sticky;top:0;z-index:20;margin:0 -12px 6px;padding:8px 12px 4px;background:rgba(243,179,58,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 16px -14px rgba(60,30,0,.6)}
+  .scale{grid-template-columns:auto 170px auto;gap:6px}
+  .scale svg{width:170px}
+  .scale .side{min-width:5rem;font-size:.76rem;padding-bottom:2px}
+  .scale .side b{font-size:1.45rem}
+  .scale-cap{font-size:1rem;min-height:1.4em}
+}
+
+.tabbar{max-width:1180px;margin:12px auto 0;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:0 6px}
+.tab{border:0;border-radius:10px 10px 0 0;padding:9px 14px 7px;background:rgba(255,248,231,.5);font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#4a3216;min-height:40px;transition:background .2s,transform .2s}
+.tab:hover{background:rgba(255,248,231,.85)}
+.tab[aria-current="true"]{background:var(--paper);color:var(--cloth);transform:translateY(2px);font-weight:500}
+.tab b{font-weight:500;opacity:.55;margin-right:6px}
+.tab.seen:not([aria-current="true"])::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.5;margin-left:7px;vertical-align:2px}
+.tabbar .go-mine{font-weight:600;font-size:.95rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:8px 4px;border-bottom:2px solid currentColor}
+.tabbar .go-mine:hover{color:var(--cloth)}
+.keys{font-family:var(--mono);font-size:.8rem;color:#5b3607;letter-spacing:.06em;margin-right:14px}
+@media (max-width:859px){.keys,.tabs{display:none}.tabbar{margin-top:4px;justify-content:flex-end}}
+
+.bookwrap{max-width:1180px;margin:0 auto;position:relative}
+.book{position:relative;display:grid;border-radius:4px 4px 14px 14px;background:var(--paper);box-shadow:0 2px 0 #e9dfc4,0 4px 0 #f1e7cf,0 6px 0 #e1d4b4,0 8px 0 #ecdfc2,0 40px 70px -30px rgba(90,40,0,.65),0 16px 30px -18px rgba(90,40,0,.5);perspective:2600px}
+.spread{grid-area:1/1;display:grid;min-width:0}
+html.js .spread{visibility:hidden}
+html.js .spread.on,html.js .spread.under{visibility:visible}
+.spread.on{z-index:2}
+.spread.under{z-index:1}
+html.js .spread.hide-left>.page:first-child,html.js .spread.hide-right>.page:last-child{visibility:hidden}
+@media (max-width:859px){html.js .spread:not(.on){display:none}}
+@media (min-width:860px){
+  .spread{grid-template-columns:1fr 1fr}
+  .book::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:70px;transform:translateX(-50%);pointer-events:none;z-index:5;background:linear-gradient(90deg,transparent,rgba(110,70,15,.10) 40%,rgba(110,70,15,.24) 50%,rgba(110,70,15,.10) 60%,transparent)}
+}
+html:not(.js) .spread+.spread{border-top:6px solid var(--desk-lo)}
+.page{position:relative;padding:clamp(20px,2.6vw,36px) clamp(16px,3vw,44px) clamp(22px,2.6vw,34px);min-width:0;display:flex;flex-direction:column;gap:12px;background:var(--grain) 0 0/220px,linear-gradient(180deg,#fefaf0,#fbf4e3);background-blend-mode:soft-light,normal}
+.spread>.page:first-child{border-radius:4px 0 0 14px}
+.spread>.page:last-child{border-radius:0 4px 14px 0}
+@media (max-width:859px){.spread>.page{border-radius:0}.spread>.page:first-child{border-radius:4px 4px 0 0}.spread>.page:last-child{border-radius:0 0 14px 14px;border-top:1px dashed #e3d6b8}}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--margin);padding-bottom:8px}
+.ph h3{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,2.2vw,1.8rem);line-height:1.1;letter-spacing:-.015em}
+.ph .col{font-family:var(--mono);font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--margin);white-space:nowrap}
+.rows{list-style:none;margin:0;padding:0;position:relative;--dc:3.7rem;--ac:7.8rem}
+.rows::before,.rows::after{content:"";position:absolute;top:0;bottom:0;width:0;border-left:1.5px solid rgba(217,83,75,.5)}
+.rows::before{left:var(--dc)}
+.rows::after{right:var(--ac)}
+.rows li{display:grid;grid-template-columns:var(--dc) minmax(0,1fr) var(--ac);border-bottom:1px solid var(--rule);min-height:50px;align-items:center}
+.rows .d{font-family:var(--mono);font-size:.76rem;color:var(--soft);padding-right:8px;line-height:1.25}
+.rows .p{font-family:var(--hand);font-size:1.16rem;line-height:1.3;color:var(--ink);padding:8px 12px}
+.rows small{display:block;font-family:var(--body);font-size:.84rem;color:var(--soft);line-height:1.35;margin-top:2px}
+.rows .a{font-family:var(--hand);font-weight:700;font-size:1.2rem;line-height:1.2;color:var(--ink);text-align:right;padding-left:10px}
+.rows .a small{font-weight:400;text-align:right}
+.rows li[data-w="0"] .a{color:var(--cloth)}
+.rows li.blank .p{color:transparent}
+@media (max-width:520px){.rows{--dc:2.9rem;--ac:6rem}.rows .p{font-size:1.08rem;padding:8px}.rows .a{font-size:1.08rem}}
+.note{font-family:var(--hand);color:var(--pencil);font-size:1.1rem;line-height:1.42;margin:4px 0 0;transform:rotate(-.8deg);text-wrap:pretty}
+.note::before{content:"✎ ";opacity:.65}
+.bigline{font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,2.1vw,1.6rem);line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}
+.page p.body{margin:0;color:#3d2c1c;text-wrap:pretty;font-size:1rem}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:40px;height:40px;flex:none;color:#111}
+.logo span{font-family:var(--display);font-weight:700;font-size:1.45rem}
+.snaps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px;padding:8px 4px 4px;max-width:400px}
+.snaps figure{margin:0;background:#fff;padding:6px 6px 22px;box-shadow:0 8px 16px -8px rgba(60,30,0,.5),0 1px 2px rgba(0,0,0,.1);position:relative}
+.snaps figure:nth-child(1){transform:rotate(-3deg)}
+.snaps figure:nth-child(2){transform:rotate(2deg) translateY(5px)}
+.snaps figure:nth-child(3){transform:rotate(-1.5deg)}
+.snaps figure::before{content:"";position:absolute;top:-9px;left:50%;width:44px;height:16px;transform:translateX(-50%) rotate(-4deg);background:rgba(246,226,160,.85);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.snaps img{aspect-ratio:4/5;object-fit:cover;width:100%;height:auto}
+.snaps figcaption{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-family:var(--hand);font-size:.86rem;color:#444}
+
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes fadeup{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.spread.on .rows .p,.spread.on .rows .a{animation:write .7s cubic-bezier(.3,.6,.3,1) both;animation-delay:calc(var(--k,0) * 170ms + 250ms)}
+.spread.on .rows .a{animation-delay:calc(var(--k,0) * 170ms + 600ms)}
+.spread.on .note{animation:fadeup .6s ease both;animation-delay:1.1s}
+@keyframes slidein{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes slideback{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+.spread.on.slide-f{animation:slidein .38s var(--ease) both}
+.spread.on.slide-b{animation:slideback .38s var(--ease) both}
+
+/* the turning leaf (desktop) */
+.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:6;transform-style:preserve-3d;pointer-events:none;will-change:transform}
+.leaf.f{left:50%;transform-origin:left center;animation:turnf .78s cubic-bezier(.45,.05,.25,1) forwards}
+.leaf.b{left:0;transform-origin:right center;animation:turnb .78s cubic-bezier(.45,.05,.25,1) forwards}
+@keyframes turnf{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+@keyframes turnb{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.leaf .face>.page{height:100%}
+.leaf .back{transform:rotateY(180deg)}
+.leaf .face::after{content:"";position:absolute;inset:0;pointer-events:none;animation:shade .78s ease both}
+.leaf.f .front::after,.leaf.b .back::after{background:linear-gradient(90deg,rgba(80,45,0,.28),rgba(255,255,255,0) 40%)}
+.leaf.f .back::after,.leaf.b .front::after{background:linear-gradient(270deg,rgba(80,45,0,.28),rgba(255,255,255,0) 40%)}
+@keyframes shade{0%{opacity:0}50%{opacity:1}100%{opacity:0}}
+
+/* pager: arrows at the book's edges on a desk, a bar on a phone */
+.pager .count{margin:0}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:56px;height:56px;border-radius:50%;border:0;background:var(--text);color:#fff8e7;display:grid;place-items:center;box-shadow:0 12px 24px -12px rgba(40,20,0,.8);transition:transform .18s var(--ease),opacity .2s}
+.arrow svg{width:22px;height:22px}
+.arrow:hover{transform:translateY(-50%) scale(1.06)}
+.arrow[disabled]{opacity:0;pointer-events:none}
+#prev{left:-28px}
+#next{right:-28px}
+#next .lbl{display:none}
+#next.end{background:linear-gradient(180deg,#bf2234,var(--cloth))}
+#next.end .lbl{display:block;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.82rem;font-weight:600;color:var(--text);background:var(--paper);border-radius:999px;padding:3px 10px;box-shadow:0 4px 10px -6px rgba(60,30,0,.5)}
+@media (max-width:1290px) and (min-width:860px){.arrow{top:auto;bottom:-28px;transform:none}.arrow:hover{transform:scale(1.06)}#prev{left:20px}#next{right:20px}.bookwrap{margin-bottom:64px}}
+@media (min-width:860px){.pager .count{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media (max-width:859px){
+  html{scroll-padding-bottom:84px}
+  .pager{position:fixed;left:10px;right:10px;bottom:10px;z-index:30;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:8px;background:rgba(36,23,12,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff8e7;border-radius:999px;padding:6px;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .35s var(--ease)}
+  .pager.show{transform:none}
+  .arrow{position:static;transform:none;width:48px;height:48px;background:rgba(255,255,255,.12);box-shadow:none}
+  .arrow:hover{transform:none}
+  .arrow[disabled]{opacity:.3}
+  #next{justify-self:end;width:auto;min-width:48px;padding:0 16px;border-radius:999px;display:flex;align-items:center;gap:6px;background:#fff8e7;color:var(--text)}
+  #next .lbl,#next.end .lbl{display:inline;position:static;transform:none;background:none;box-shadow:none;padding:0;color:inherit;font-weight:600;font-size:.95rem}
+  #next.end{background:linear-gradient(180deg,#d02b3c,var(--cloth));color:#fff;padding:0 16px}
+  .pager .count{text-align:center;font-family:var(--mono);font-size:.8rem;letter-spacing:.06em}
+  #ledger{padding-bottom:96px}
+}
+
+/* balance spread */
+.totals{list-style:none;margin:0;padding:0}
+.totals li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:9px 0;font-family:var(--hand);font-size:1.12rem;color:var(--ink);line-height:1.3}
+.totals li b{font-weight:700;white-space:nowrap;text-align:right}
+.totals li.z b{color:var(--cloth)}
+.verdict{border-top:3px double var(--margin);padding-top:12px}
+.right-wrap{overflow:hidden}
+@media (max-width:859px){.right-wrap{padding-bottom:170px!important}}
+.stamp{position:absolute;right:clamp(14px,3vw,36px);bottom:clamp(14px,2.4vw,28px);width:142px;height:142px;pointer-events:none;color:#b3202f;mix-blend-mode:multiply;transform:rotate(-13deg)}
+.stamp svg{width:100%;height:100%;display:block}
+@keyframes stamp{0%{opacity:0;transform:rotate(-13deg) scale(1.8)}55%{opacity:1;transform:rotate(-13deg) scale(.93)}100%{opacity:1;transform:rotate(-13deg) scale(1)}}
+.spread.on .stamp{animation:stamp .5s cubic-bezier(.3,.7,.3,1) both;animation-delay:1.1s}
+.slip{position:absolute;inset:clamp(12px,2vw,22px);background:linear-gradient(180deg,#fff6b8,#fdeb8e);box-shadow:0 22px 34px -16px rgba(80,50,0,.6),0 2px 4px rgba(80,50,0,.15);border-radius:2px;display:grid;align-content:center;gap:12px;padding:clamp(20px,3vw,40px);transform:translateX(110%) rotate(5deg);opacity:0;transition:transform .6s var(--ease),opacity .3s;z-index:3;visibility:hidden}
+.slip::before{content:"";position:absolute;top:-10px;left:50%;width:86px;height:22px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.55);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.covered .slip{transform:rotate(-1.4deg);opacity:1;visibility:visible}
+.slip .q{font-family:var(--display);font-weight:900;font-size:clamp(2rem,3.8vw,3rem);line-height:1;margin:0;color:var(--text);letter-spacing:-.02em}
+.slip .m{margin:0;font-size:1rem;color:#3d2c1c}
+.slip .m i{font-family:var(--hand);font-style:normal;font-size:1.1rem;color:var(--ink)}
+.slip .s{margin:0;font-family:var(--hand);font-size:1.12rem;color:var(--ink);line-height:1.4}
+.bal-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.try{margin:2px 0 0;font-size:.98rem;color:#3d2c1c}
+
+/* ---------- your ledger ---------- */
+.maker-head{max-width:1180px;margin:0 auto 18px}
+.maker-head p.sub{margin:8px 0 0;max-width:40rem;color:#4a3216}
+.maker{max-width:1180px;margin:0 auto;display:grid;gap:clamp(18px,2.6vw,34px);align-items:start;grid-template-areas:"start" "preview" "form"}
+@media (min-width:980px){.maker{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"start preview" "form preview"}.preview{position:sticky;top:18px}}
+.start{grid-area:start}
+.preview{grid-area:preview}
+.sheet{grid-area:form}
+.starters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.starter{display:grid;gap:2px;text-align:left;border:0;border-radius:14px;padding:14px 16px;background:rgba(255,250,236,.72);box-shadow:inset 0 0 0 1px rgba(90,55,10,.16),0 6px 14px -12px rgba(60,30,0,.6);transition:transform .18s var(--ease),background .2s,box-shadow .2s;min-height:64px}
+.starter:hover{background:#fffaf0;transform:translateY(-1px)}
+.starter b{font-weight:600;font-size:1.02rem}
+.starter span{font-size:.86rem;color:var(--soft)}
+.starter[aria-pressed="true"]{background:var(--paper);box-shadow:inset 0 0 0 2px var(--cloth),0 8px 18px -12px rgba(120,20,20,.6)}
+.start-h{font-family:var(--display);font-weight:700;font-size:1.3rem;margin:0 0 10px;letter-spacing:-.01em}
+.start-or{margin:10px 0 0;font-size:.92rem;color:#4a3216}
+.start-or button{border:0;background:none;padding:6px 2px;text-decoration:underline;text-underline-offset:3px;font-weight:600;min-height:36px}
+.sheet{background:var(--grain) 0 0/220px,linear-gradient(180deg,#fefaf0,#fbf4e3);background-blend-mode:soft-light,normal;border-radius:8px 8px 16px 16px;box-shadow:0 2px 0 #e9dfc4,0 4px 0 #e1d4b4,0 30px 60px -30px rgba(90,40,0,.6);padding:clamp(18px,3vw,36px);display:grid;gap:24px}
+.sheet-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.sheet-h h3{margin:0;font-family:var(--display);font-weight:700;font-size:1.3rem}
+.sheet-h p{margin:0;font-size:.9rem;color:var(--soft)}
+.part{border:0;margin:0;padding:0;min-width:0;display:grid;gap:8px}
+.part legend{padding:0;width:100%;display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--margin);padding-bottom:6px;margin-bottom:4px}
+.part legend span{font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.15}
+.part legend i{font-style:normal;font-family:var(--mono);font-size:.76rem;color:var(--margin);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.part .help{margin:0;color:#4a3216;font-size:.96rem}
+.line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,9.5rem) 40px;gap:8px;align-items:end;border-bottom:1px solid var(--rule)}
+.line input,.fwd-row input,.fwd-row select,.name-row input{width:100%;min-width:0;border:0;background:transparent;font-family:var(--hand);font-size:1.18rem;line-height:1.3;color:var(--ink);padding:10px 4px 6px;border-radius:6px}
+.line input::placeholder,.fwd-row input::placeholder,.name-row input::placeholder{color:#a5998a;opacity:1}
+.line input:focus,.fwd-row input:focus,.fwd-row select:focus,.name-row input:focus{outline:none;background:rgba(29,55,150,.06);box-shadow:inset 0 -2px 0 var(--ink)}
+.line input.amt{text-align:right;font-weight:700}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:var(--soft);font-size:1.3rem;line-height:1;display:grid;place-items:center;margin-bottom:4px}
+.x:hover{background:rgba(168,25,42,.1);color:var(--cloth)}
+@media (max-width:520px){
+  .line{grid-template-columns:minmax(0,1fr) 36px;row-gap:0}
+  .line input:first-child{grid-column:1;grid-row:1}
+  .line input.amt{grid-column:1;grid-row:2;padding-top:0;font-size:1.08rem}
+  .line .x{grid-column:2;grid-row:1/3;align-self:center}
+  .part legend i{display:none}
+  .starter{padding:12px}
+}
+.add{justify-self:start;border:1.5px dashed #b7a787;background:transparent;border-radius:999px;padding:8px 16px;font-size:.94rem;color:#4a3216;min-height:44px}
+.add:hover{border-color:var(--ink);color:var(--ink)}
+.fwd-row{display:grid;gap:2px;padding:10px 0 12px;border-bottom:1px solid var(--rule)}
+.fwd-row .lab{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);display:flex;gap:8px;align-items:center}
+.fwd-row .lab .tag{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;color:#fff;font-size:.8rem;font-weight:500}
+.fwd-row .will,.fwd-row .hope{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:baseline}
+.fwd-row .will b{font-family:var(--hand);font-size:1.18rem;color:var(--text);font-weight:700}
+.fwd-row .hope b{font-family:var(--hand);font-size:1.04rem;color:var(--soft);font-weight:400}
+.fwd-row .hope input{font-size:1.04rem;color:var(--soft)}
+.fwd-row .often{display:grid;grid-template-columns:auto minmax(0,13rem);gap:8px;align-items:center;justify-content:start}
+.fwd-row .often label{font-size:.9rem;color:var(--soft)}
+.fwd-row select{font-family:var(--body);font-size:1rem;border:1px solid #dacdb0;background:#fffdf6;padding:8px 10px}
+.check{font-size:.86rem;margin:2px 0 0;min-height:1.3em;color:var(--soft)}
+.check.good{color:var(--ok)}
+.check.warn{color:var(--warn)}
+.name-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:end;border-bottom:1px solid var(--rule)}
+.name-row label{font-size:.94rem;color:var(--soft);padding-bottom:10px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-top:1px dashed #d6c7a6;padding-top:14px}
+.tools p{margin:0;font-size:.88rem;color:var(--soft);flex:1 1 220px}
+
+.preview{display:grid;gap:12px}
+.pv-top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.pv-top h3{margin:0;font-family:var(--display);font-weight:700;font-size:1.3rem}
+.ptabs{display:inline-flex;background:rgba(255,248,231,.6);border-radius:999px;padding:4px;gap:4px}
+.ptabs button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font-weight:600;font-size:.93rem;min-height:40px;color:#4a3216}
+.ptabs button[aria-selected="true"]{background:var(--text);color:#fff8e7}
+.canvas-wrap{background:rgba(255,248,231,.4);border-radius:16px;padding:clamp(10px,1.8vw,18px);display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(90,55,10,.12)}
+.canvas-wrap canvas{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 22px 44px -22px rgba(60,30,0,.7),0 2px 6px rgba(60,30,0,.15);background:#fff}
+#cvTrack{max-width:470px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.actions .btn{width:100%;padding:10px 14px;font-size:.95rem}
+@media (max-width:420px){.actions{grid-template-columns:1fr}}
+.status{min-height:1.5em;margin:0;font-size:.95rem;color:#3d2c1c;font-weight:500}
+.fine{font-size:.88rem;color:#4a3216;margin:0}
+
+footer{padding:36px clamp(18px,5vw,72px) 56px;text-align:center;color:#4a3216;font-size:.92rem;line-height:1.6}
+footer p{margin:4px auto;max-width:46rem}
+footer a{font-weight:600}
+
+#printArea{display:none}
+@media print{
+  @page{margin:0}
+  body{background:#fff}
+  body::before,body::after{display:none}
+  body.print-tracker > *:not(#printArea){display:none!important}
+  body.print-tracker #printArea{display:block}
+  #printArea img{width:100vw;height:100vh;object-fit:contain}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#yours">Skip to making your own ledger</a>
+
+<header class="hero" id="top">
+  <div class="hero-in">
+    <div>
+      <p class="eyebrow">A year in review &middot; 2026</p>
+      <h1>My 2026, kept as a <em>ledger.</em></h1>
+      <div class="two" aria-hidden="true"><span><i>LEFT</i> what I put in</span><span><i>RIGHT</i> what came out</span></div>
+      <p class="lede">I spent this year building software for small shops in India, the kind that still keep their accounts in a red cloth ledger. So I closed my year the way they close theirs. It does not balance, and that turned out to be the point.</p>
+      <div class="cta">
+        <button class="btn red" id="openBtn" type="button">Open my ledger
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <a class="btn ghost" href="#yours">Make my own</a>
+      </div>
+      <p class="leave-h">Two minutes to read. You leave with</p>
+      <ul class="leave">
+        <li><a href="#yours"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="5" y="2" width="16" height="22" rx="2" fill="#fdf8ec" stroke="#24170c" stroke-width="1.4"/><rect x="5" y="2" width="16" height="6" rx="2" fill="#a8192a"/><path d="M8 12h4M8 15h4M14 12h4M14 15h3" stroke="#1d3796" stroke-width="1.3"/></svg>A page to share</a></li>
+        <li><a href="#yours"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="3" width="20" height="20" rx="2" fill="#fff" stroke="#24170c" stroke-width="1.4"/><path d="M3 9h20M3 14h20M3 19h20M9 3v20M14 3v20M19 3v20" stroke="#b9c7de" stroke-width="1"/><path d="M5 11.5l1.3 1.3L8 10.5M10.5 16.5l1.3 1.3 1.7-2.3" stroke="#1d7448" stroke-width="1.4" fill="none"/></svg>A 2027 tracker to print</a></li>
+        <li><a href="#yours"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="3" y="5" width="20" height="18" rx="3" fill="#fff" stroke="#24170c" stroke-width="1.4"/><rect x="3" y="5" width="20" height="5" rx="2" fill="#a8192a"/><path d="M8 3v4M18 3v4" stroke="#24170c" stroke-width="1.6" stroke-linecap="round"/><text x="13" y="20" text-anchor="middle" font-size="8" font-family="Arial" font-weight="700" fill="#24170c">52</text></svg>Weekly check-ins</a></li>
+      </ul>
+      <p class="whois">By Jatin, 22, an engineering student in AI and machine learning, in Delhi, India.</p>
+    </div>
+    <div>
+      <button class="closed" id="coverBook" type="button" aria-label="Open my ledger">
+        <span class="vol" aria-hidden="true">
+          <span class="pages"></span>
+          <span class="face"><span class="frame">
+            <span class="t3">Account book</span>
+            <span class="t1 foil">LEDGER</span>
+            <span class="t2 foil">2026</span>
+            <span class="t4">“bahi-khata” &middot; Jatin, Delhi</span>
+          </span></span>
+          <span class="ribbon"></span>
+        </span>
+      </button>
+      <span class="hint" aria-hidden="true">tap the book to open it</span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="section" id="ledger" aria-labelledby="ledgerTitle">
+  <div class="ledger-head">
+    <div>
+      <p class="eyebrow">Six pages &middot; about two minutes</p>
+      <h2 class="big" id="ledgerTitle" tabindex="-1">My 2026, in two columns</h2>
+      <p class="sub">Each page posts its lines onto the scale: effort on the left, results on the right. Watch which way it tips.</p>
+    </div>
+    <div class="scale-wrap">
+      <div class="scale" id="scale">
+        <p class="side l"><b id="nL">0</b>put in</p>
+        <svg viewBox="0 0 360 150" role="img" aria-label="A balance scale weighing the lines put in against the lines that came out">
+          <defs><linearGradient id="brass" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5a3a14"/><stop offset="1" stop-color="#2d1c08"/></linearGradient></defs>
+          <path d="M180 46 L170 132 H190 Z" fill="url(#brass)"/>
+          <rect x="138" y="130" width="84" height="9" rx="4.5" fill="#2d1c08"/>
+          <g id="beam"><rect x="46" y="38" width="268" height="5" rx="2.5" fill="#2d1c08"/></g>
+          <circle cx="180" cy="40" r="7" fill="#e3ad3a" stroke="#2d1c08" stroke-width="2"/>
+          <g id="panL"><path d="M0 0 L-40 44 M0 0 L40 44" stroke="#2d1c08" stroke-width="1.3" fill="none"/><g class="stack"></g><path d="M-46 44 Q0 62 46 44 Z" fill="#2d1c08"/></g>
+          <g id="panR"><path d="M0 0 L-40 44 M0 0 L40 44" stroke="#2d1c08" stroke-width="1.3" fill="none"/><g class="stack"></g><path d="M-46 44 Q0 62 46 44 Z" fill="#2d1c08"/></g>
+        </svg>
+        <p class="side r"><b id="nR">0</b>came out</p>
+        <p class="scale-cap" id="scaleCap" aria-live="polite">Each line I post drops onto the scale.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tabbar">
+    <div class="tabs" role="group" aria-label="Pages of the ledger">
+      <button class="tab" type="button" data-go="0"><b>1</b>Opened</button>
+      <button class="tab" type="button" data-go="1"><b>2</b>Learning</button>
+      <button class="tab" type="button" data-go="2"><b>3</b>Building</button>
+      <button class="tab" type="button" data-go="3"><b>4</b>The road</button>
+      <button class="tab" type="button" data-go="4"><b>5</b>Selling</button>
+      <button class="tab" type="button" data-go="5"><b>6</b>Balance</button>
+    </div>
+    <div><span class="keys">← → turn pages</span><a class="go-mine" href="#yours">Make my own →</a></div>
+  </div>
+
+  <div class="bookwrap">
+  <div class="book" id="book">
+    <!-- 1 -->
+    <article class="spread" aria-label="Page 1 of 6: Account opened">
+      <div class="page">
+        <div class="ph"><h3>Account opened</h3><span class="col">Put in</span></div>
+        <ol class="rows">
+          <li style="--k:0"><span class="d">2026</span><span class="p">Me: Jatin, 22, Delhi<small>engineering student in AI &amp; machine learning, graduating 2027</small></span><span class="a">myself</span></li>
+          <li style="--k:1"><span class="d">″</span><span class="p">Capital at the start<small>no Wi-Fi at home; YouTube and free AI plans</small></span><span class="a">nothing</span></li>
+          <li style="--k:2"><span class="d">″</span><span class="p">Partner<small>Claude, the AI I wrote most of the code with</small></span><span class="a">one AI</span></li>
+        </ol>
+        <p class="note">A shop keeps this book so it always knows where it stands. I wanted the same about my year.</p>
+      </div>
+      <div class="page">
+        <div class="ph"><h3>The business</h3><span class="col">Came out</span></div>
+        <div class="logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="1.3"/><circle cx="10.5" cy="4" r="1.8"/><circle cx="18.5" cy="4" r="2.3"/><circle cx="4" cy="10.5" r="1.8"/><circle cx="10.5" cy="10.5" r="2.3"/><circle cx="18.5" cy="10.5" r="2.8"/><circle cx="4" cy="18.5" r="2.3"/><circle cx="10.5" cy="18.5" r="2.8"/><circle cx="18.5" cy="18.5" r="3.3"/></svg><span>Everprex</span></div>
+        <p class="bigline">An AI front desk for small businesses.</p>
+        <p class="body">It answers a shop's customers on WhatsApp, from the owner's own price list. Prices and totals are worked out by code, so the AI never makes up a number.</p>
+        <ol class="rows">
+          <li style="--k:1"><span class="d">2026</span><span class="p">Built by<small>start to finish, alone</small></span><span class="a">one person</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="spread" aria-label="Page 2 of 6: Learning">
+      <div class="page">
+        <div class="ph"><h3>Learning</h3><span class="col">Put in</span></div>
+        <ol class="rows">
+          <li style="--k:0"><span class="d">2026</span><span class="p">Teachers<small>YouTube, and free AI plans</small></span><span class="a">free</span></li>
+          <li style="--k:1"><span class="d">″</span><span class="p">Hit the free plan's limit<small>then waited hours for it to open again</small></span><span class="a">again &amp; again</span></li>
+          <li style="--k:2"><span class="d">Jul</span><span class="p">Saved up for one month of a paid AI plan</span><span class="a">3 months</span></li>
+        </ol>
+        <p class="note">Waiting for a limit to reset is a strange teacher. You learn to make every message count.</p>
+      </div>
+      <div class="page">
+        <div class="ph"><h3>Learning</h3><span class="col">Came out</span></div>
+        <ol class="rows">
+          <li style="--k:1"><span class="d">Jul</span><span class="p">One month of a paid AI plan</span><span class="a">₹2,200<small>Indian rupees</small></span></li>
+          <li style="--k:2"><span class="d">2026</span><span class="p">A way of working<small>small steps, each one checked before the next</small></span><span class="a">kept</span></li>
+        </ol>
+        <p class="note">Three months of saving bought one month of building.</p>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="spread" aria-label="Page 3 of 6: Building">
+      <div class="page">
+        <div class="ph"><h3>Building</h3><span class="col">Put in</span></div>
+        <ol class="rows">
+          <li style="--k:0"><span class="d">2026</span><span class="p">Commits to Everprex<small>saved changes to the code, most written with Claude in small steps</small></span><span class="a">2,600+</span></li>
+          <li style="--k:1"><span class="d">22 Sep</span><span class="p">Sent every document to Meta<small>a business cannot use WhatsApp this way without Meta's approval</small></span><span class="a">sent</span></li>
+          <li style="--k:2"><span class="d">″</span><span class="p">Waited for the answer</span><span class="a">17 days</span></li>
+        </ol>
+        <p class="note">2,600 small entries. None of them felt big on the day.</p>
+      </div>
+      <div class="page">
+        <div class="ph"><h3>Building</h3><span class="col">Came out</span></div>
+        <ol class="rows">
+          <li style="--k:1"><span class="d">9 Oct</span><span class="p">Approved by Meta</span><span class="a">yes</span></li>
+          <li style="--k:2"><span class="d">″</span><span class="p">Everprex went live on WhatsApp<small>the same day, and it has stayed live since</small></span><span class="a">live</span></li>
+        </ol>
+        <p class="note">The first time this year a line on the right had a date beside it.</p>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="spread" aria-label="Page 4 of 6: The road">
+      <div class="page">
+        <div class="ph"><h3>The road</h3><span class="col">Put in</span></div>
+        <ol class="rows">
+          <li style="--k:0"><span class="d">since Mar</span><span class="p">To college and back<small>on every college day</small></span><span class="a">140 km<small>(87 miles)</small></span></li>
+          <li style="--k:1"><span class="d">″</span><span class="p">Each way<small>road, metro, platform, and road again</small></span><span class="a">70 km</span></li>
+        </ol>
+        <div class="snaps">
+          <figure><img src="img/road.jpg" alt="Red traffic lights under a flyover in Delhi" width="560" height="451" loading="lazy" decoding="async"><figcaption>road</figcaption></figure>
+          <figure><img src="img/metro.jpg" alt="A Delhi Metro train pulling into an open-air station" width="560" height="437" loading="lazy" decoding="async"><figcaption>metro</figcaption></figure>
+          <figure><img src="img/platform.jpg" alt="People walking along a metro platform in the evening" width="560" height="544" loading="lazy" decoding="async"><figcaption>platform</figcaption></figure>
+        </div>
+      </div>
+      <div class="page">
+        <div class="ph"><h3>The road</h3><span class="col">Came out</span></div>
+        <ol class="rows" aria-label="No entries">
+          <li class="blank" aria-hidden="true"><span class="d"></span><span class="p">.</span><span class="a"></span></li>
+          <li class="blank" aria-hidden="true"><span class="d"></span><span class="p">.</span><span class="a"></span></li>
+          <li class="blank" aria-hidden="true"><span class="d"></span><span class="p">.</span><span class="a"></span></li>
+        </ol>
+        <p class="note">Nothing to enter here, and I left it blank on purpose. Some entries only ever go on one side. The road was the price of doing both: the degree and the business.</p>
+        <p class="note">Photos: mine, from the ride.</p>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="spread" aria-label="Page 5 of 6: Selling">
+      <div class="page">
+        <div class="ph"><h3>Selling</h3><span class="col">Put in</span></div>
+        <ol class="rows">
+          <li style="--k:0"><span class="d">2026</span><span class="p">Showed Everprex to shop owners</span><span class="a">shown</span></li>
+          <li style="--k:1"><span class="d">″</span><span class="p">What they told me<small>“Useful. We will think about it.”</small></span><span class="a">heard</span></li>
+          <li style="--k:2"><span class="d">″</span><span class="p">Took up paid AI work on Handshake</span><span class="a">started</span></li>
+        </ol>
+        <p class="note">“We will think about it” is not a no. It is not a yes either.</p>
+      </div>
+      <div class="page">
+        <div class="ph"><h3>Selling</h3><span class="col">Came out</span></div>
+        <ol class="rows">
+          <li style="--k:1" data-w="0"><span class="d">2026</span><span class="p">Paying shops<small>so far</small></span><span class="a">0</span></li>
+          <li style="--k:2"><span class="d">″</span><span class="p">First money my AI skills earned<small>from AI work on Handshake</small></span><span class="a">$75</span></li>
+        </ol>
+        <p class="note">$75 is small. It is also the first figure in this column with a dollar sign.</p>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="spread" aria-label="Page 6 of 6: Balance" id="balance">
+      <div class="page">
+        <div class="ph"><h3>Total put in</h3><span class="col">Left page</span></div>
+        <ul class="totals">
+          <li>To college and back <b>140 km (87 mi) a day</b></li>
+          <li>Commits <b>2,600+</b></li>
+          <li>Saving for one paid month <b>3 months</b></li>
+          <li>Waiting for approval <b>17 days</b></li>
+          <li>Waiting at the free limit <b>hours, often</b></li>
+        </ul>
+        <div class="verdict"><p class="bigline">It does not balance. It is not supposed to, yet.</p></div>
+        <p class="note">Read only the right page and it looks like a thin year. Read the left page and it does not.</p>
+      </div>
+      <div class="page right-wrap">
+        <div class="ph"><h3>Total came out</h3><span class="col">Right page</span></div>
+        <ul class="totals">
+          <li>A product, live on WhatsApp <b>since 9 Oct</b></li>
+          <li>First earnings <b>$75</b></li>
+          <li class="z">Paying shops <b>0</b></li>
+          <li>What owners say <b>“we will think”</b></li>
+        </ul>
+        <p class="try">Try it: hide this page, then look at the year again.</p>
+        <div class="bal-actions">
+          <button class="btn small" type="button" id="coverRight" aria-pressed="false" aria-controls="slip">Cover this page</button>
+        </div>
+        <div class="stamp" aria-hidden="true">
+          <svg viewBox="0 0 160 160">
+            <defs>
+              <filter id="inked" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7" result="t"/>
+                <feDisplacementMap in="SourceGraphic" in2="t" scale="3" result="d"/>
+                <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="3" result="g"/>
+                <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.5 1.65" result="m"/>
+                <feComposite in="d" in2="m" operator="in"/>
+              </filter>
+              <path id="arcTop" d="M26 80 A54 54 0 0 1 134 80"/>
+              <path id="arcBot" d="M24 80 A56 56 0 0 0 136 80"/>
+            </defs>
+            <g filter="url(#inked)" fill="currentColor" stroke="currentColor">
+              <circle cx="80" cy="80" r="74" fill="none" stroke-width="5"/>
+              <circle cx="80" cy="80" r="64" fill="none" stroke-width="2"/>
+              <text font-family="IBM Plex Mono, Consolas, monospace" font-size="13" letter-spacing="3" stroke="none"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">CARRIED</textPath></text>
+              <text font-family="IBM Plex Mono, Consolas, monospace" font-size="13" letter-spacing="3" stroke="none"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">FORWARD</textPath></text>
+              <text x="80" y="93" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="38" stroke="none">2027</text>
+            </g>
+          </svg>
+        </div>
+        <div class="slip" id="slip" role="note">
+          <p class="q">Just do your work.</p>
+          <p class="m">My mother's words to me, in Hindi: <i>“Tu bas apna karm kar.”</i></p>
+          <p class="s">This page is not in my hands. The left one is. So I judge my year by the left page.</p>
+          <div class="bal-actions">
+            <a class="btn red small" href="#yours">Make your own ledger</a>
+            <button class="btn ghost small" type="button" id="uncover">Uncover</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="pager" id="pager">
+    <button class="arrow" type="button" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <p class="count" id="count" aria-live="polite">Page 1 of 6</p>
+    <button class="arrow" type="button" id="next" aria-label="Next page"><span class="lbl">Next</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  </div>
+</section>
+
+<section class="section" id="yours" aria-labelledby="yoursTitle">
+  <div class="maker-head">
+    <p class="eyebrow">Your turn &middot; one tap, then edit</p>
+    <h2 class="big" id="yoursTitle" tabindex="-1">Now make your own ledger</h2>
+    <p class="sub">Pick the line closest to your year and get a finished page at once. Then change any line to make it true. Nothing you type leaves this browser.</p>
+  </div>
+
+  <div class="maker">
+    <div class="start">
+      <p class="start-h" id="startH">1. Start from your year</p>
+      <div class="starters" role="group" aria-labelledby="startH">
+        <button class="starter" type="button" data-starter="student" aria-pressed="false"><b>I'm a student</b><span>classes, self-study, grades</span></button>
+        <button class="starter" type="button" data-starter="job" aria-pressed="false"><b>I'm job hunting</b><span>applications, interviews</span></button>
+        <button class="starter" type="button" data-starter="project" aria-pressed="false"><b>I'm building something</b><span>a project, a side business</span></button>
+        <button class="starter" type="button" data-starter="health" aria-pressed="false"><b>I'm getting healthier</b><span>moving, sleeping, eating</span></button>
+      </div>
+      <p class="start-or">Or <button type="button" id="blank">start from a blank page</button>.</p>
+    </div>
+
+    <div class="preview" aria-labelledby="pvTitle">
+      <div class="pv-top">
+        <h3 id="pvTitle">2. What you leave with</h3>
+        <div class="ptabs" role="tablist" aria-label="What to preview">
+          <button role="tab" type="button" id="tabCard" aria-selected="true" aria-controls="pvCard">Your page</button>
+          <button role="tab" type="button" id="tabTrack" aria-selected="false" aria-controls="pvTrack" tabindex="-1">2027 tracker</button>
+        </div>
+      </div>
+      <div class="canvas-wrap" id="pvCard" role="tabpanel" aria-labelledby="tabCard">
+        <canvas id="cvCard" width="1080" height="1350" role="img" aria-label="Your ledger page, redrawn as you type"></canvas>
+      </div>
+      <div class="canvas-wrap" id="pvTrack" role="tabpanel" aria-labelledby="tabTrack" hidden>
+        <canvas id="cvTrack" width="1240" height="1754" role="img" aria-label="Your printable 2027 tracker"></canvas>
+      </div>
+      <div class="actions">
+        <button class="btn red" type="button" id="dlCard">Save my page</button>
+        <button class="btn" type="button" id="dlTrack">Save the tracker</button>
+        <button class="btn ghost" type="button" id="printTrack">Print the tracker</button>
+        <button class="btn ghost" type="button" id="ics">Add weekly check-ins</button>
+        <button class="btn ghost" type="button" id="copy">Copy as text</button>
+        <button class="btn ghost" type="button" id="share" hidden>Share my page</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+      <p class="fine">The page is a 1080 &times; 1350 picture for a post or a story. The tracker prints on one sheet, A4 or US Letter. The check-ins are a calendar file: 15 minutes every Sunday evening of 2027, listing your three lines, so you count what you did, not what happened.</p>
+    </div>
+
+    <form class="sheet" id="form" autocomplete="off" novalidate>
+      <div class="sheet-h"><h3>3. Make it true</h3><p id="saved" aria-live="polite">Saved in this browser only.</p></div>
+      <div class="name-row">
+        <label for="nm">Name on the cover</label>
+        <input id="nm" maxlength="24" placeholder="your name, or leave it blank">
+      </div>
+      <fieldset class="part">
+        <legend><span>2026: what you put in</span><i>Left page</i></legend>
+        <p class="help">Effort, not results: hours, tries, trips, money saved, things learned the hard way.</p>
+        <div class="lines" data-kind="in"></div>
+        <button class="add" type="button" data-add="in">+ Add a line</button>
+      </fieldset>
+      <fieldset class="part">
+        <legend><span>2026: what came out</span><i>Right page</i></legend>
+        <p class="help">Results, big or small. “Not yet” is an honest entry, and a common one.</p>
+        <div class="lines" data-kind="out"></div>
+        <button class="add" type="button" data-add="out">+ Add a line</button>
+      </fieldset>
+      <fieldset class="part">
+        <legend><span>2027: carried forward</span><i>New book</i></legend>
+        <p class="help">Write a result you hope for, then the thing you will actually do. You control the second line, not the first.</p>
+        <div id="fwd"></div>
+      </fieldset>
+      <div class="tools">
+        <p>Your page and tracker redraw as you type.</p>
+        <button class="btn ghost small" type="button" id="clear">Clear everything</button>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Jatin, Delhi, India, 2026. The photos are mine. Every figure in my ledger is real; nothing is rounded up.</p>
+  <p>One HTML file, built with Claude. No sign-up, no tracking. <a href="#top">Back to the cover ↑</a></p>
+</footer>
+
+<div id="printArea" aria-hidden="true"><img id="printImg" alt=""></div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+'use strict';
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function wide(){ return window.innerWidth >= 860; }
+function scrollToEl(el){ el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'}); }
+
+/* ---------------- the scale ---------------- */
+var spreads = $$('.spread'), tabs = $$('.tab');
+var LAST = spreads.length - 1;
+/* what each page posts: one slip per line; a zero posts a dashed slip that weighs nothing */
+var posts = spreads.map(function(s, k){
+  if (k === LAST) return {l:0, r:0, z:0};
+  var pg = s.querySelectorAll(':scope > .page');
+  var l = pg[0].querySelectorAll('.rows li:not(.blank)').length;
+  var all = pg[1].querySelectorAll('.rows li:not(.blank)').length;
+  var z = pg[1].querySelectorAll('.rows li[data-w="0"]').length;
+  return {l:l, r:all - z, z:z};
+});
+var seen = {}, wL = 0, wR = 0, wZ = 0, angle = 0, raf = 0;
+var SVGNS = 'http://www.w3.org/2000/svg';
+var panL = $('#panL'), panR = $('#panR'), beam = $('#beam');
+function slipAt(g, i, cls){
+  var col = i % 4, row = Math.floor(i / 4);
+  var r = document.createElementNS(SVGNS, 'rect');
+  r.setAttribute('x', -35 + col * 18); r.setAttribute('y', 36 - row * 8);
+  r.setAttribute('width', 16); r.setAttribute('height', 6); r.setAttribute('rx', 1.2);
+  r.setAttribute('class', cls + (reduce ? '' : ' drop'));
+  if (!reduce) r.style.animationDelay = (i % 6) * 70 + 'ms';
+  g.querySelector('.stack').appendChild(r);
+}
+function placePans(a){
+  var rad = a * Math.PI / 180, c = Math.cos(rad), s = Math.sin(rad);
+  beam.setAttribute('transform', 'rotate(' + a.toFixed(2) + ' 180 40)');
+  panL.setAttribute('transform', 'translate(' + (180 - 130*c).toFixed(2) + ' ' + (40 - 130*s).toFixed(2) + ')');
+  panR.setAttribute('transform', 'translate(' + (180 + 130*c).toFixed(2) + ' ' + (40 + 130*s).toFixed(2) + ')');
+}
+function tip(){
+  var target = -Math.max(-13, Math.min(13, (wL - wR) * 1.15));
+  if (reduce){ angle = target; placePans(angle); return; }
+  cancelAnimationFrame(raf);
+  var from = angle, t0 = performance.now(), dur = 1100;
+  (function step(now){
+    var t = Math.min(1, Math.max(0, (now - t0) / dur));
+    var e = 1 - Math.pow(1 - t, 3) * Math.cos(t * Math.PI * 1.6); /* settles with a small sway */
+    angle = from + (target - from) * e; placePans(angle);
+    if (t < 1) raf = requestAnimationFrame(step); else { angle = target; placePans(angle); }
+  })(t0);
+}
+function post(k){
+  if (seen[k] || k === LAST) return; seen[k] = true;
+  var p = posts[k], i;
+  for (i = 0; i < p.l; i++) slipAt(panL, wL + i, 'slip-in');
+  for (i = 0; i < p.r; i++) slipAt(panR, wR + wZ + i, 'slip-out');
+  for (i = 0; i < p.z; i++) slipAt(panR, wR + wZ + p.r + i, 'slip-zero');
+  wL += p.l; wR += p.r; wZ += p.z;
+  $('#nL').textContent = wL; $('#nR').textContent = wR;
+  tabs[k].classList.add('seen');
+  tip();
+}
+var CAPS = ['Each line I post drops onto the scale.', 'Effort keeps piling up on the left.', 'Two lines on the right, at last.',
+  'A page with nothing for the right side.', 'A zero weighs nothing. It is still an entry.', 'Every page posted. It does not balance.'];
+placePans(0);
+
+/* ---------------- the reader ---------------- */
+var cur = -1, count = $('#count'), prev = $('#prev'), next = $('#next'), book = $('#book'), turning = null;
+function finishTurn(){ if (turning){ var t = turning; turning = null; t(); } }
+function swapState(i){
+  spreads.forEach(function(s, k){
+    if (k === i){ s.removeAttribute('aria-hidden'); s.inert = false; }
+    else { s.setAttribute('aria-hidden', 'true'); s.inert = true; }
+  });
+  tabs.forEach(function(t, k){ t.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+  count.textContent = 'Page ' + (i+1) + ' of ' + spreads.length;
+  prev.disabled = i === 0;
+  var end = i === LAST;
+  next.classList.toggle('end', end);
+  next.querySelector('.lbl').textContent = end ? 'Make mine' : 'Next';
+  next.setAttribute('aria-label', end ? 'Make your own ledger' : 'Next page');
+  if (!end) setCovered(false);
+  if (end){ for (var k = 0; k < LAST; k++) post(k); } /* the totals page carries every page */
+  else post(i);
+  $('#scaleCap').textContent = CAPS[i];
+}
+function cleanClone(page){
+  var c = page.cloneNode(true);
+  c.removeAttribute('id'); $$('[id]', c).forEach(function(n){ n.removeAttribute('id'); });
+  $$('.slip', c).forEach(function(n){ n.remove(); });
+  return c;
+}
+function go(i){
+  i = Math.max(0, Math.min(LAST, i));
+  if (i === cur) return;
+  finishTurn();
+  var old = cur >= 0 ? spreads[cur] : null, nw = spreads[i], fwd = i > cur;
+  cur = i;
+  swapState(i);
+  if (!old){ nw.classList.add('on'); return; }
+  if (reduce || !wide()){
+    old.classList.remove('on', 'slide-f', 'slide-b');
+    nw.classList.remove('slide-f', 'slide-b'); void nw.offsetWidth;
+    nw.classList.add('on', fwd ? 'slide-f' : 'slide-b');
+    if (!wide()){ var tb = $('.tabbar'); if (tb.getBoundingClientRect().top < 0) scrollToEl(tb); }
+    return;
+  }
+  /* a real leaf: its front is the page being turned away, its back is the page it lands as */
+  var pOld = old.querySelectorAll(':scope > .page'), pNew = nw.querySelectorAll(':scope > .page');
+  var leaf = document.createElement('div'); leaf.className = 'leaf ' + (fwd ? 'f' : 'b'); leaf.setAttribute('aria-hidden', 'true'); leaf.inert = true;
+  var front = document.createElement('div'); front.className = 'face front';
+  var back = document.createElement('div'); back.className = 'face back';
+  front.appendChild(cleanClone(fwd ? pOld[1] : pOld[0]));
+  back.appendChild(cleanClone(fwd ? pNew[0] : pNew[1]));
+  leaf.appendChild(front); leaf.appendChild(back);
+  old.classList.remove('on'); old.classList.add('under');
+  nw.classList.add('on', fwd ? 'hide-left' : 'hide-right');
+  book.appendChild(leaf);
+  var done = function(){ leaf.remove(); old.classList.remove('under'); nw.classList.remove('hide-left', 'hide-right'); };
+  turning = done;
+  leaf.addEventListener('animationend', function(e){ if (e.target === leaf && turning === done){ turning = null; done(); } });
+  setTimeout(function(){ if (turning === done){ turning = null; done(); } }, 1200);
+}
+tabs.forEach(function(t){ t.addEventListener('click', function(){ go(+t.dataset.go); }); });
+prev.addEventListener('click', function(){ go(cur - 1); });
+next.addEventListener('click', function(){ if (cur === LAST){ toMaker(); return; } go(cur + 1); });
+function toMaker(){
+  scrollToEl($('#yours'));
+  setTimeout(function(){ $('#yoursTitle').focus({preventScroll:true}); }, reduce ? 0 : 500);
+}
+$$('a[href="#yours"]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); toMaker(); }); });
+
+var readerVisible = false, pager = $('#pager');
+if ('IntersectionObserver' in window){
+  new IntersectionObserver(function(es){ readerVisible = es[0].isIntersecting; }, {rootMargin:'-25% 0px -25% 0px'}).observe(book);
+  new IntersectionObserver(function(es){ pager.classList.toggle('show', es[0].isIntersecting); }, {rootMargin:'0px 0px -25% 0px'}).observe(book);
+} else { pager.classList.add('show'); }
+document.addEventListener('keydown', function(e){
+  if (!readerVisible || e.altKey || e.ctrlKey || e.metaKey) return;
+  var tag = e.target && e.target.tagName;
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+  if (e.key === 'ArrowRight'){ e.preventDefault(); if (cur < LAST) go(cur + 1); }
+  else if (e.key === 'ArrowLeft'){ e.preventDefault(); go(cur - 1); }
+});
+var sx = null, sy = null;
+book.addEventListener('touchstart', function(e){ var p = e.changedTouches[0]; sx = p.clientX; sy = p.clientY; }, {passive:true});
+book.addEventListener('touchend', function(e){
+  if (sx === null) return;
+  var p = e.changedTouches[0], dx = p.clientX - sx, dy = p.clientY - sy; sx = null;
+  if (Math.abs(dx) > 60 && Math.abs(dy) < 50) go(cur + (dx < 0 ? 1 : -1));
+}, {passive:true});
+
+/* the balance page: hide the results and look at the year again */
+var slip = $('#slip'), coverBtn = $('#coverRight');
+function setCovered(on){
+  slip.parentNode.classList.toggle('covered', on);
+  coverBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  coverBtn.textContent = on ? 'Uncover this page' : 'Cover this page';
+  panR.classList.toggle('dim', on);
+  if (cur === LAST) $('#scaleCap').textContent = on ? 'Now judge it by the left side.' : CAPS[LAST];
+  if (on) setTimeout(function(){ var a = slip.querySelector('a'); if (a) a.focus({preventScroll:true}); }, reduce ? 0 : 450);
+}
+coverBtn.addEventListener('click', function(){ setCovered(coverBtn.getAttribute('aria-pressed') !== 'true'); });
+$('#uncover').addEventListener('click', function(){ setCovered(false); coverBtn.focus(); });
+
+var cover = $('#coverBook');
+/* land with the whole open book on screen, keeping its title in view */
+function scrollLedger(){
+  var s = $('#ledger').getBoundingClientRect(), bk = book.getBoundingClientRect(), y = s.top;
+  if (wide() && bk.bottom - s.top > window.innerHeight) y = Math.min(bk.bottom - window.innerHeight + 16, $('#ledgerTitle').getBoundingClientRect().top - 8);
+  window.scrollTo({top: window.scrollY + y, behavior: reduce ? 'auto' : 'smooth'});
+}
+function openBook(){
+  if (cover.classList.contains('opening')) return;
+  if (reduce){ scrollLedger(); $('#ledgerTitle').focus({preventScroll:true}); return; }
+  cover.classList.add('opening');
+  setTimeout(function(){ scrollLedger(); $('#ledgerTitle').focus({preventScroll:true}); }, 600);
+  setTimeout(function(){ cover.classList.remove('opening'); }, 2200);
+}
+cover.addEventListener('click', openBook);
+$('#openBtn').addEventListener('click', openBook);
+go(0);
+
+/* ---------------- your ledger ---------------- */
+var KEY = 'ledger-2026-v2';
+var COLORS = ['#1d3796', '#a8192a', '#1d7448'];
+var OFTEN = ['every day', '5 days a week', '3 times a week', 'twice a week', 'every week'];
+var STARTERS = {
+  student: {in:[['Classes I showed up for','most of them'],['Evenings of self-study','most weeks'],['Things I learned outside class','a few']],
+            out:[['A subject that finally clicked','one'],['Friends who study with me','a few'],['Grades I am proud of','not yet']],
+            fwd:[{hope:'better grades', will:'revise for 45 minutes', often:0},{hope:'a summer internship', will:'apply to 3 places', often:4},{hope:'better sleep', will:'put the phone away by 11 pm', often:1}]},
+  job:     {in:[['Applications sent','lots'],['Interviews I prepared for','every one'],['New skills for the job','two']],
+            out:[['Interview calls','some'],['Offers','not yet'],['What I learned about myself','plenty']],
+            fwd:[{hope:'an offer', will:'apply to 5 roles', often:4},{hope:'better interviews', will:'practise one answer out loud', often:2},{hope:'a calmer head', will:'take a 20-minute walk', often:0}]},
+  project: {in:[['Evenings spent building','most of them'],['Things I shipped','a few'],['Times I started again','more than once']],
+            out:[['People who tried it','a handful'],['Money it made','not yet'],['What I can build now','much more']],
+            fwd:[{hope:'first real users', will:'show it to 2 people', often:4},{hope:'a finished version', will:'ship one small piece', often:2},{hope:'learning faster', will:'read for 20 minutes', often:1}]},
+  health:  {in:[['Mornings I moved','some'],['Water instead of soda','often'],['Nights I slept on time','a few']],
+            out:[['How I feel','better'],['A habit that stuck','one'],['The goal I set','not yet']],
+            fwd:[{hope:'to feel fitter', will:'walk for 30 minutes', often:0},{hope:'better sleep', will:'turn the lights out by 11 pm', often:1},{hope:'better meals', will:'cook one meal at home', often:2}]}
+};
+var PH = {in:[['What you put in','how much'],['Another effort','how much'],['One more','how much']],
+          out:[['What came out','how much'],['Another result','or "not yet"'],['One more','how much']]};
+/* "to feel fitter" reads as "hoping to feel fitter", anything else as "hoping for ..." */
+function hopeLine(h){ h = clean(h); return /^to\s/i.test(h) ? 'hoping ' + h : 'hoping for ' + h; }
+function blankFwd(){ return [{hope:'', will:'', often:0},{hope:'', will:'', often:0},{hope:'', will:'', often:0}]; }
+function fresh(){ return {name:'', starter:'', in:[['',''],['',''],['','']], out:[['',''],['','']], fwd:blankFwd()}; }
+function copyOf(o){ return JSON.parse(JSON.stringify(o)); }
+var state;
+try{
+  var raw = localStorage.getItem(KEY);
+  state = raw ? JSON.parse(raw) : fresh();
+  if (!state || !Array.isArray(state.in) || !Array.isArray(state.out) || !Array.isArray(state.fwd)) state = fresh();
+}catch(e){ state = fresh(); }
+while (state.fwd.length < 3) state.fwd.push({hope:'', will:'', often:0});
+
+var saveT = null, drawT = null, savedEl = $('#saved');
+function persist(){
+  clearTimeout(saveT);
+  saveT = setTimeout(function(){
+    try{ localStorage.setItem(KEY, JSON.stringify(state)); savedEl.textContent = 'Saved in this browser only.'; }
+    catch(e){ savedEl.textContent = 'Not saved: this browser blocks storage. Save your page before you leave.'; }
+  }, 300);
+}
+function changed(){ persist(); clearTimeout(drawT); drawT = setTimeout(drawAll, 160); }
+
+function lineEl(kind, idx){
+  var row = state[kind][idx], ph = PH[kind][idx % 3], side = kind === 'in' ? 'Put in' : 'Came out';
+  var d = document.createElement('div'); d.className = 'line';
+  var a = document.createElement('input'); a.value = row[0]; a.maxLength = 48; a.placeholder = ph[0];
+  a.setAttribute('aria-label', side + ', line ' + (idx+1) + ': what');
+  var b = document.createElement('input'); b.value = row[1]; b.maxLength = 20; b.className = 'amt'; b.placeholder = ph[1];
+  b.setAttribute('aria-label', side + ', line ' + (idx+1) + ': how much');
+  var x = document.createElement('button'); x.type = 'button'; x.className = 'x'; x.innerHTML = '&times;';
+  x.setAttribute('aria-label', 'Remove ' + side.toLowerCase() + ' line ' + (idx+1));
+  a.addEventListener('input', function(){ row[0] = a.value; changed(); });
+  b.addEventListener('input', function(){ row[1] = b.value; changed(); });
+  x.addEventListener('click', function(){
+    state[kind].splice(idx, 1);
+    if (!state[kind].length) state[kind].push(['','']);
+    renderLines(kind); changed();
+    var ins = $$('.lines[data-kind="'+kind+'"] input'); (ins[Math.min(idx*2, ins.length-2)] || ins[0]).focus();
+  });
+  d.appendChild(a); d.appendChild(b); d.appendChild(x);
+  return d;
+}
+function renderLines(kind){
+  var box = $('.lines[data-kind="'+kind+'"]'); box.innerHTML = '';
+  state[kind].forEach(function(_, i){ box.appendChild(lineEl(kind, i)); });
+  $('[data-add="'+kind+'"]').hidden = state[kind].length >= 6;
+}
+$$('[data-add]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var k = b.dataset.add; if (state[k].length >= 6) return;
+    state[k].push(['','']); renderLines(k); changed();
+    var ins = $$('.lines[data-kind="'+k+'"] input'); ins[ins.length-2].focus();
+  });
+});
+
+/* a will-line is something you can tick off: it starts with what you do, not with a result */
+var RESULTISH = /^(get|got|be|become|have|win|land|crack|clear|pass|lose|gain|earn|reach|achieve|make it|find)\b/i;
+function willCheck(will){
+  var w = will.trim();
+  if (!w) return ['', ''];
+  if (w.split(/\s+/).length < 2) return ['warn', 'Say what you will do, in a few words: “walk 30 minutes”.'];
+  if (RESULTISH.test(w)) return ['warn', 'That reads like a result. What would you do on a Tuesday to get there?'];
+  return ['good', 'Good: you can tick this off.'];
+}
+function renderFwd(){
+  var box = $('#fwd'); box.innerHTML = '';
+  state.fwd.slice(0,3).forEach(function(f, i){
+    var L = 'ABC'[i];
+    var r = document.createElement('div'); r.className = 'fwd-row';
+    r.innerHTML =
+      '<div class="lab"><span class="tag" style="background:'+COLORS[i]+'">'+L+'</span>Line '+L+'</div>'+
+      '<div class="hope"><b>I hope for</b><input maxlength="60" aria-label="Line '+L+': the result I hope for"></div>'+
+      '<div class="will"><b>I will</b><input maxlength="56" aria-label="Line '+L+': I will"></div>'+
+      '<div class="often"><label for="of'+i+'">How often</label><select id="of'+i+'"></select></div>'+
+      '<p class="check" aria-live="polite"></p>';
+    var hope = r.querySelector('.hope input'), will = r.querySelector('.will input'), sel = r.querySelector('select'), chk = r.querySelector('.check');
+    hope.placeholder = ['a result, like a new job','a result, like feeling fitter','a result, like a finished project'][i];
+    will.placeholder = ['an action, like apply to 5 roles','an action, like walk for 30 minutes','an action, like ship one small piece'][i];
+    OFTEN.forEach(function(o, k){ var op = document.createElement('option'); op.value = k; op.textContent = o; sel.appendChild(op); });
+    hope.value = f.hope; will.value = f.will; sel.value = String(f.often || 0);
+    function upd(){ var c = willCheck(will.value); chk.className = 'check ' + c[0]; chk.textContent = c[1]; }
+    hope.addEventListener('input', function(){ f.hope = hope.value; changed(); });
+    will.addEventListener('input', function(){ f.will = will.value; upd(); changed(); });
+    sel.addEventListener('change', function(){ f.often = +sel.value; changed(); });
+    upd();
+    box.appendChild(r);
+  });
+}
+var nm = $('#nm');
+nm.addEventListener('input', function(){ state.name = nm.value; changed(); });
+function markStarter(){ $$('.starter').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.starter === state.starter ? 'true' : 'false'); }); }
+function renderForm(){ nm.value = state.name || ''; renderLines('in'); renderLines('out'); renderFwd(); markStarter(); }
+renderForm();
+
+$$('.starter').forEach(function(b){
+  b.addEventListener('click', function(){
+    var s = copyOf(STARTERS[b.dataset.starter]);
+    state = {name: state.name || '', starter: b.dataset.starter, in: s.in, out: s.out, fwd: s.fwd};
+    renderForm(); changed(); ready.then(drawAll);
+    say('Done: your page and tracker are ready. Save them now, or change any line below to make it true.');
+    if (!wide()) setTimeout(function(){ scrollToEl($('.preview')); }, 60);
+  });
+});
+$('#blank').addEventListener('click', function(){
+  state = fresh(); renderForm(); changed(); drawAll();
+  say('A blank page. Start with what you put in.');
+  var first = $('.lines[data-kind="in"] input'); if (first) first.focus();
+});
+$('#clear').addEventListener('click', function(){
+  if (!window.confirm('Clear everything you wrote on this page?')) return;
+  state = fresh(); renderForm(); changed(); drawAll(); say('Cleared.');
+  nm.focus();
+});
+
+/* ---------------- drawing the two take-aways ---------------- */
+var F = {
+  display: '"Fraunces", Georgia, serif',
+  hand: '"Kalam", "Segoe Print", "Bradley Hand", cursive',
+  body: '"Instrument Sans", "Segoe UI", system-ui, sans-serif',
+  mono: '"IBM Plex Mono", Consolas, monospace'
+};
+var fontsReady = (document.fonts && document.fonts.load) ? Promise.all([
+  document.fonts.load('900 40px "Fraunces"'), document.fonts.load('700 40px "Fraunces"'), document.fonts.load('italic 500 40px "Fraunces"'),
+  document.fonts.load('400 40px "Kalam"'), document.fonts.load('700 40px "Kalam"'),
+  document.fonts.load('500 20px "IBM Plex Mono"'), document.fonts.load('400 20px "Instrument Sans"')
+]).catch(function(){}) : Promise.resolve();
+var ready = Promise.race([fontsReady, new Promise(function(r){ setTimeout(r, 2500); })]);
+
+function clean(s){ return String(s || '').replace(/\s+/g,' ').trim(); }
+function filled(list){ return list.filter(function(r){ return clean(r[0]) || clean(r[1]); }); }
+function fwdFilled(){ return state.fwd.slice(0,3).map(function(f,i){ return {f:f, i:i}; }).filter(function(o){ return clean(o.f.will); }); }
+function owner(){ return clean(state.name); }
+function possessive(n){ return /s$/i.test(n) ? n + '’' : n + '’s'; }
+
+/* seeded noise, so a page looks the same every time it is drawn */
+function rng(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+var grainCache = null;
+function grain(){
+  if (grainCache) return grainCache;
+  var c = document.createElement('canvas'); c.width = c.height = 256;
+  var x = c.getContext('2d'), d = x.createImageData(256, 256), r = rng(11);
+  for (var i = 0; i < d.data.length; i += 4){ var v = r(); d.data[i] = 90; d.data[i+1] = 60; d.data[i+2] = 20; d.data[i+3] = v < .5 ? 0 : (v - .5) * 34; }
+  x.putImageData(d, 0, 0); grainCache = c; return c;
+}
+function paper(x, W, H){
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#fefaf0'); g.addColorStop(1, '#f8efdb');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = x.createPattern(grain(), 'repeat'); x.fillRect(0, 0, W, H);
+  var v = x.createRadialGradient(W/2, H/2, Math.min(W,H)*.35, W/2, H/2, Math.max(W,H)*.75);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(120,80,20,.10)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
+}
+function cloth(x, X, Y, W, H){
+  x.save(); x.beginPath(); x.rect(X, Y, W, H); x.clip();
+  x.fillStyle = '#a8192a'; x.fillRect(X, Y, W, H);
+  x.globalAlpha = .07; x.fillStyle = '#000';
+  for (var i = Y; i < Y + H; i += 4) x.fillRect(X, i, W, 1);
+  x.fillStyle = '#fff'; x.globalAlpha = .045;
+  for (var j = X; j < X + W; j += 4) x.fillRect(j, Y, 1, H);
+  x.globalAlpha = 1;
+  var hl = x.createRadialGradient(X + W*.25, Y, 10, X + W*.25, Y, W*.8); hl.addColorStop(0, 'rgba(255,255,255,.16)'); hl.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = hl; x.fillRect(X, Y, W, H);
+  x.fillStyle = 'rgba(0,0,0,.22)'; x.fillRect(X, Y + H - 6, W, 6);
+  x.restore();
+}
+function foil(x, y0, y1){
+  var g = x.createLinearGradient(0, y0, 0, y1);
+  g.addColorStop(0, '#fbe7b0'); g.addColorStop(.48, '#e2b25a'); g.addColorStop(.52, '#f6d995'); g.addColorStop(1, '#c9933b');
+  return g;
+}
+function wrap(x, text, maxW){
+  var words = clean(text).split(' '), lines = [], line = '';
+  words.forEach(function(w){
+    if (!w) return;
+    var test = line ? line + ' ' + w : w;
+    if (x.measureText(test).width <= maxW){ line = test; return; }
+    if (line) lines.push(line);
+    while (x.measureText(w).width > maxW && w.length > 1){
+      var k = w.length; while (k > 1 && x.measureText(w.slice(0,k) + '-').width > maxW) k--;
+      lines.push(w.slice(0,k) + '-'); w = w.slice(k);
+    }
+    line = w;
+  });
+  if (line) lines.push(line);
+  return lines.length ? lines : [''];
+}
+function spaced(x, px){ if ('letterSpacing' in x) x.letterSpacing = px; }
+function stamp(x, cx, cy, r){
+  var s = document.createElement('canvas'), S = Math.ceil(r * 2 + 20); s.width = s.height = S;
+  var y = s.getContext('2d'), c = S / 2;
+  y.strokeStyle = y.fillStyle = '#b3202f';
+  y.lineWidth = r * .07; y.beginPath(); y.arc(c, c, r, 0, Math.PI*2); y.stroke();
+  y.lineWidth = r * .028; y.beginPath(); y.arc(c, c, r * .84, 0, Math.PI*2); y.stroke();
+  y.textAlign = 'center'; y.textBaseline = 'middle';
+  function arcText(t, rad, top){
+    y.font = '500 ' + Math.round(r * .17) + 'px ' + F.mono;
+    var step = r * .2 / rad, start = -((t.length - 1) * step) / 2;
+    for (var i = 0; i < t.length; i++){
+      var a = start + i * step;
+      y.save(); y.translate(c, c);
+      if (top){ y.rotate(a); y.translate(0, -rad); }
+      else { y.rotate(-a); y.translate(0, rad); }
+      y.fillText(t[i], 0, 0); y.restore();
+    }
+  }
+  arcText('CARRIED', r * .64, true); arcText('FORWARD', r * .64, false);
+  y.font = '900 ' + Math.round(r * .46) + 'px ' + F.display; y.fillText('2027', c, c + r * .04);
+  /* ink texture: lift specks out of the print, like a real rubber stamp */
+  y.globalCompositeOperation = 'destination-out'; var rr = rng(5);
+  for (var k = 0; k < 900; k++){ y.globalAlpha = .25 + rr() * .6; y.beginPath(); y.arc(rr() * S, rr() * S, rr() * 1.8 + .3, 0, Math.PI*2); y.fill(); }
+  y.globalAlpha = 1; y.globalCompositeOperation = 'source-over';
+  x.save(); x.translate(cx, cy); x.rotate(-0.23); x.globalAlpha = .9; x.drawImage(s, -c, -c); x.restore();
+}
+
+function drawCard(c){
+  var W = 1080, H = 1350, x = c.getContext('2d');
+  var ins = filled(state.in), outs = filled(state.out), fw = fwdFilled(), name = owner();
+  var L = 76, colW = 424, R = W - L - colW, mid = W / 2;
+  function layout(s, draw){
+    if (draw){
+      paper(x, W, H);
+      cloth(x, 0, 0, W, 250);
+      x.fillStyle = '#7a0f1c'; x.fillRect(0, 0, 30, 250); x.fillStyle = 'rgba(255,255,255,.1)'; x.fillRect(30, 0, 3, 250);
+      x.fillStyle = '#e8ab2c'; x.fillRect(W - 58, 0, 12, 318);
+      x.beginPath(); x.moveTo(W - 58, 318); x.lineTo(W - 46, 318); x.lineTo(W - 46, 340); x.lineTo(W - 52, 330); x.lineTo(W - 58, 340); x.closePath(); x.fill();
+      x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+      x.fillStyle = '#f2d08a'; x.font = '500 22px ' + F.mono; spaced(x, '5px');
+      x.fillText('WHAT I PUT IN  ·  WHAT CAME OUT', L, 74); spaced(x, '0px');
+      var head = name ? possessive(name) + ' 2026 ' : 'My 2026 ';
+      x.font = '900 96px ' + F.display;
+      var size = 96; while (x.measureText(head).width > W - L - 100 && size > 50){ size -= 4; x.font = '900 ' + size + 'px ' + F.display; }
+      x.fillStyle = foil(x, 172 - size * .8, 176); x.fillText(head, L - 2, 172);
+      var tw = x.measureText(head).width;
+      x.font = 'italic 500 ' + size + 'px ' + F.display;
+      if (L + tw + x.measureText('ledger').width < W - 90) x.fillText('ledger', L - 2 + tw, 172);
+      else { x.font = 'italic 500 48px ' + F.display; x.fillStyle = foil(x, 190, 230); x.fillText('ledger', L, 226); }
+    }
+    var y = 312;
+    if (draw){
+      x.fillStyle = '#d9534b'; x.font = '500 21px ' + F.mono; spaced(x, '4px');
+      x.fillText('PUT IN', L, y); x.fillText('CAME OUT', R, y); spaced(x, '0px');
+      x.fillRect(L, y + 14, colW, 3); x.fillRect(R, y + 14, colW, 3);
+    }
+    var top = y + 30;
+    function column(list, X, emptyText){
+      var yy = top;
+      var rows = list.length ? list : [[emptyText, '']];
+      rows.forEach(function(r){
+        x.font = '400 ' + Math.round(36*s) + 'px ' + F.hand;
+        wrap(x, r[0] || '—', colW).forEach(function(t){
+          yy += Math.round(44*s);
+          if (draw){ x.fillStyle = list.length ? '#1d3796' : '#a5998a'; x.textAlign = 'left'; x.fillText(t, X, yy); }
+        });
+        if (clean(r[1])){
+          x.font = '700 ' + Math.round(32*s) + 'px ' + F.hand;
+          wrap(x, r[1], colW).forEach(function(t){
+            yy += Math.round(40*s);
+            if (draw){ x.fillStyle = '#a8192a'; x.textAlign = 'right'; x.fillText(t, X + colW, yy); }
+          });
+        }
+        yy += Math.round(16*s);
+        if (draw){ x.fillStyle = '#d6e0ee'; x.fillRect(X, yy, colW, 2); }
+        yy += Math.round(4*s);
+      });
+      return yy;
+    }
+    var yl = column(ins, L, 'what you put in'), yr = column(outs, R, 'what came out');
+    var yc = Math.max(yl, yr) + 22;
+    if (draw){ x.fillStyle = 'rgba(217,83,75,.5)'; x.fillRect(mid - 1, 298, 2, yc - 298); }
+    y = yc + 46;
+    if (draw){
+      x.fillStyle = '#d9534b'; x.fillRect(L, y - 34, W - 2*L, 3); x.fillRect(L, y - 27, W - 2*L, 3);
+      x.textAlign = 'left'; x.fillStyle = '#24170c'; x.font = '700 ' + Math.round(44*Math.max(s,.8)) + 'px ' + F.display;
+      x.fillText('Carried forward to 2027', L, y + 28);
+    }
+    y += 42;
+    var textW = W - 2*L - 50 - 240;
+    if (!fw.length){
+      y += Math.round(50*s);
+      if (draw){ x.font = '400 ' + Math.round(34*s) + 'px ' + F.hand; x.fillStyle = '#a5998a'; x.textAlign = 'left'; x.fillText('I will ______________, every ______.', L + 50, y); }
+    }
+    fw.forEach(function(o){
+      var f = o.f, i = o.i;
+      x.font = '700 ' + Math.round(36*s) + 'px ' + F.hand;
+      var lines = wrap(x, 'I will ' + clean(f.will) + ', ' + OFTEN[f.often || 0] + '.', textW);
+      y += Math.round(20*s);
+      lines.forEach(function(t, k){
+        y += Math.round(46*s);
+        if (draw){
+          if (k === 0){
+            x.fillStyle = COLORS[i]; x.beginPath(); x.arc(L + 16, y - Math.round(12*s), Math.round(15*s), 0, Math.PI*2); x.fill();
+            x.fillStyle = '#fff'; x.font = '500 ' + Math.round(18*s) + 'px ' + F.mono; x.textAlign = 'center'; x.fillText('ABC'[i], L + 16, y - Math.round(6*s));
+            x.font = '700 ' + Math.round(36*s) + 'px ' + F.hand;
+          }
+          x.textAlign = 'left'; x.fillStyle = '#1d3796'; x.fillText(t, L + 50, y);
+        }
+      });
+      if (clean(f.hope)){
+        x.font = '400 ' + Math.round(25*s) + 'px ' + F.body;
+        wrap(x, hopeLine(f.hope), textW).forEach(function(t){ y += Math.round(34*s); if (draw){ x.fillStyle = '#6a5847'; x.textAlign = 'left'; x.fillText(t, L + 50, y); } });
+      }
+    });
+    if (draw){
+      stamp(x, W - 190, Math.min(Math.max(y - 70, yc + 175), H - 250), 112);
+      x.fillStyle = '#d6c7a6'; x.fillRect(L, H - 96, W - 2*L, 2);
+      x.fillStyle = '#6a5847'; x.font = '400 24px ' + F.body; x.textAlign = 'left';
+      x.fillText('The left column is the one you control.', L, H - 52);
+      x.textAlign = 'right'; x.font = '500 19px ' + F.mono; x.fillStyle = '#a8192a'; spaced(x, '3px');
+      x.fillText('MY 2026 LEDGER', W - L, H - 52); spaced(x, '0px');
+    }
+    return y;
+  }
+  var scales = [1, .93, .86, .8, .74, .68, .62, .56], pick = scales[scales.length-1];
+  for (var i = 0; i < scales.length; i++){ if (layout(scales[i], false) <= H - 130){ pick = scales[i]; break; } }
+  layout(pick, true);
+}
+
+function drawTracker(c){
+  var W = 1240, H = 1754, x = c.getContext('2d');
+  var fw = fwdFilled(), name = owner();
+  paper(x, W, H);
+  x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(0, 0, W, H);
+  cloth(x, 0, 0, W, 18);
+  x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+  x.fillStyle = '#d9534b'; x.font = '500 21px ' + F.mono; spaced(x, '4px');
+  x.fillText('2027 TRACKER' + (name ? '  ·  ' + name.toUpperCase() : ''), 80, 84); spaced(x, '0px');
+  x.fillStyle = '#24170c'; x.font = '900 68px ' + F.display; x.fillText('Fill the left column.', 76, 158);
+  x.font = '400 25px ' + F.body; x.fillStyle = '#4a3216';
+  x.fillText('Tick a box on each day you did the line. On Sundays, count the ticks, not the results.', 80, 204);
+  var rows = fw.length ? fw : [{f:{will:'', hope:'', often:0}, i:0, blank:true}];
+  var top = 252, avail = H - top - 130, per = avail / rows.length;
+  var gx = 150, M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  rows.forEach(function(o, r){
+    var f = o.f, i = o.i, y0 = top + r * per;
+    x.fillStyle = COLORS[i]; x.beginPath(); x.arc(96, y0 + 22, 16, 0, Math.PI*2); x.fill();
+    x.fillStyle = '#fff'; x.font = '500 18px ' + F.mono; x.textAlign = 'center'; x.fillText('ABC'[i], 96, y0 + 28);
+    x.textAlign = 'left'; x.fillStyle = '#1d3796'; x.font = '700 34px ' + F.hand;
+    x.fillText(wrap(x, o.blank ? 'I will ______________________________' : 'I will ' + clean(f.will), W - 560)[0], 126, y0 + 34);
+    x.font = '500 19px ' + F.mono; x.fillStyle = '#a8192a'; x.textAlign = 'right'; spaced(x, '2px');
+    x.fillText(o.blank ? 'HOW OFTEN: ______' : OFTEN[f.often || 0].toUpperCase(), W - 80, y0 + 32); spaced(x, '0px');
+    x.textAlign = 'left';
+    var hasHope = !o.blank && clean(f.hope);
+    if (hasHope){ x.font = '400 21px ' + F.body; x.fillStyle = '#6a5847'; x.fillText(wrap(x, hopeLine(f.hope), W - 260)[0], 126, y0 + 64); }
+    var gy = y0 + (hasHope ? 104 : 84);
+    var grid = Math.min(31, Math.floor((per - (gy - y0) - 20) / 12));
+    x.fillStyle = '#8a7a64'; x.font = '500 ' + Math.max(12, Math.round(grid * .42)) + 'px ' + F.mono; x.textAlign = 'center';
+    [1,5,10,15,20,25,31].forEach(function(d){ x.fillText(String(d), gx + (d-1)*grid + grid/2, gy - 6); });
+    for (var m = 0; m < 12; m++){
+      var days = new Date(2027, m+1, 0).getDate(), yy = gy + m*grid;
+      x.fillStyle = '#6a5847'; x.font = '500 ' + Math.max(14, Math.round(grid*.52)) + 'px ' + F.mono; x.textAlign = 'right';
+      x.fillText(M[m], gx - 12, yy + grid*.7);
+      for (var d = 1; d <= 31; d++){
+        var xx = gx + (d-1)*grid;
+        if (d > days){ x.fillStyle = 'rgba(214,199,166,.45)'; x.fillRect(xx+2, yy+2, grid-4, grid-4); continue; }
+        var sun = new Date(2027, m, d).getDay() === 0;
+        x.fillStyle = sun ? 'rgba(217,83,75,.08)' : '#fff'; x.fillRect(xx+2, yy+2, grid-4, grid-4);
+        x.strokeStyle = sun ? 'rgba(217,83,75,.75)' : '#b7c5dc'; x.lineWidth = 1.5; x.strokeRect(xx+2.5, yy+2.5, grid-5, grid-5);
+      }
+    }
+    x.textAlign = 'left';
+  });
+  x.fillStyle = '#d9534b'; x.fillRect(80, H - 112, W - 160, 2);
+  x.fillStyle = '#4a3216'; x.font = '400 21px ' + F.body;
+  x.fillText('Red-edged boxes are Sundays, for the weekly check. Shaded boxes are days a month does not have.', 80, H - 76);
+  x.font = 'italic 500 27px ' + F.display; x.fillStyle = '#24170c';
+  x.fillText('“Just do your work.”', 80, H - 36);
+  x.textAlign = 'right'; x.font = '500 18px ' + F.mono; x.fillStyle = '#a8192a'; spaced(x, '3px');
+  x.fillText('MY 2026 LEDGER', W - 80, H - 38); spaced(x, '0px');
+}
+
+var cvCard = $('#cvCard'), cvTrack = $('#cvTrack');
+function drawAll(){ drawCard(cvCard); drawTracker(cvTrack); }
+ready.then(drawAll);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ setTimeout(drawAll, 50); });
+
+var tabCard = $('#tabCard'), tabTrack = $('#tabTrack');
+function pvTab(which){
+  var card = which === 'card';
+  tabCard.setAttribute('aria-selected', card); tabTrack.setAttribute('aria-selected', !card);
+  tabCard.tabIndex = card ? 0 : -1; tabTrack.tabIndex = card ? -1 : 0;
+  $('#pvCard').hidden = !card; $('#pvTrack').hidden = card;
+}
+tabCard.addEventListener('click', function(){ pvTab('card'); });
+tabTrack.addEventListener('click', function(){ pvTab('track'); });
+[tabCard, tabTrack].forEach(function(t){
+  t.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); var o = t === tabCard ? tabTrack : tabCard; o.click(); o.focus(); }
+  });
+});
+
+/* ---------------- take-aways ---------------- */
+var statusEl = $('#status'), sayT = null;
+function say(m){ statusEl.textContent = m; clearTimeout(sayT); sayT = setTimeout(function(){ statusEl.textContent = ''; }, 7000); }
+function slug(){ var n = owner().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); return n ? '-' + n : ''; }
+function saveBlob(blob, name){
+  var url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; a.rel = 'noopener'; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+}
+function canvasBlob(c){ return new Promise(function(res){ c.toBlob(function(b){ res(b); }, 'image/png'); }); }
+$('#dlCard').addEventListener('click', function(){
+  ready.then(function(){ drawCard(cvCard); return canvasBlob(cvCard); }).then(function(b){
+    saveBlob(b, 'my-2026-ledger' + slug() + '.png'); say('Saved your page as a picture.');
+  });
+});
+$('#dlTrack').addEventListener('click', function(){
+  ready.then(function(){ drawTracker(cvTrack); return canvasBlob(cvTrack); }).then(function(b){
+    saveBlob(b, 'tracker-2027' + slug() + '.png'); say('Saved the tracker. It prints on one sheet.');
+  });
+});
+$('#printTrack').addEventListener('click', function(){
+  ready.then(function(){
+    drawTracker(cvTrack);
+    var img = $('#printImg');
+    img.onload = function(){ document.body.classList.add('print-tracker'); setTimeout(function(){ window.print(); }, 60); };
+    img.src = cvTrack.toDataURL('image/png');
+  });
+});
+window.addEventListener('afterprint', function(){ document.body.classList.remove('print-tracker'); });
+
+function icsEsc(s){ return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n'); }
+function fold(line){
+  var enc = new TextEncoder(), out = [], part = '', n = 0;
+  for (var ch of line){
+    var b = enc.encode(ch).length, lim = out.length ? 74 : 75;
+    if (n + b > lim){ out.push(part); part = ''; n = 0; }
+    part += ch; n += b;
+  }
+  out.push(part);
+  return out.join('\r\n ');
+}
+function stampNow(){ var d = new Date(); function p(v){ return (v<10?'0':'')+v; }
+  return d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+'T'+p(d.getUTCHours())+p(d.getUTCMinutes())+p(d.getUTCSeconds())+'Z'; }
+function buildIcs(){
+  var fw = fwdFilled();
+  var lines = fw.length ? fw.map(function(o){ return 'ABC'[o.i] + '. I will ' + clean(o.f.will) + ', ' + OFTEN[o.f.often || 0] + '.'; })
+                        : ['Write down what you will do this week, then do it.'];
+  var desc = 'Count the ticks, not the results.\n\n' + lines.join('\n') + '\n\nFrom your 2026 ledger.';
+  var uid = 'ledger-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,8) + '@my-2026-ledger';
+  var L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//My 2026 Ledger//Weekly check//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    'BEGIN:VEVENT','UID:' + uid,'DTSTAMP:' + stampNow(),
+    'DTSTART:20270103T190000','DTEND:20270103T191500','RRULE:FREQ=WEEKLY;BYDAY=SU;COUNT=52',
+    'SUMMARY:' + icsEsc('Weekly check: fill the left column'),
+    'DESCRIPTION:' + icsEsc(desc),
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:' + icsEsc('Weekly check: fill the left column'),'TRIGGER:PT0M','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'];
+  return L.map(fold).join('\r\n') + '\r\n';
+}
+$('#ics').addEventListener('click', function(){
+  saveBlob(new Blob([buildIcs()], {type:'text/calendar;charset=utf-8'}), 'weekly-check-2027.ics');
+  say('Calendar file saved. Open it to add 52 Sunday check-ins at 7 pm, starting 3 January 2027.');
+});
+
+function asText(){
+  var ins = filled(state.in), outs = filled(state.out), fw = fwdFilled(), n = owner();
+  function rows(list, empty){ return (list.length ? list : [[empty, '']]).map(function(r){ return '- ' + clean(r[0]) + (clean(r[1]) ? ': ' + clean(r[1]) : ''); }).join('\n'); }
+  var t = (n ? possessive(n).toUpperCase() : 'MY') + ' 2026 LEDGER\n\nPUT IN\n' + rows(ins, '(still to be written)');
+  t += '\n\nCAME OUT\n' + rows(outs, 'Not yet, and that is fine');
+  t += '\n\nCARRIED FORWARD TO 2027\n';
+  t += fw.length ? fw.map(function(o){ return 'ABC'[o.i] + '. I will ' + clean(o.f.will) + ', ' + OFTEN[o.f.often || 0] + '.' + (clean(o.f.hope) ? ' (' + hopeLine(o.f.hope) + ')' : ''); }).join('\n') : '(not yet written)';
+  return t + '\n';
+}
+$('#copy').addEventListener('click', function(){
+  var t = asText();
+  function fallback(){
+    var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); var ok = false; try{ ok = document.execCommand('copy'); }catch(e){} ta.remove();
+    say(ok ? 'Copied. Paste it into your notes.' : 'Copy was blocked by the browser. Use “Save my page” instead.');
+  }
+  if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(function(){ say('Copied. Paste it into your notes.'); }, fallback); }
+  else fallback();
+});
+var shareBtn = $('#share');
+try{
+  if (navigator.canShare && navigator.share && window.File){
+    var probe = new File([new Blob(['x'],{type:'image/png'})], 'x.png', {type:'image/png'});
+    if (navigator.canShare({files:[probe]})) shareBtn.hidden = false;
+  }
+}catch(e){}
+shareBtn.addEventListener('click', function(){
+  ready.then(function(){ drawCard(cvCard); return canvasBlob(cvCard); }).then(function(b){
+    var file = new File([b], 'my-2026-ledger' + slug() + '.png', {type:'image/png'});
+    return navigator.share({files:[file], title:'My 2026 ledger', text:'My year in two columns: what I put in, what came out.'});
+  }).catch(function(e){ if (e && e.name !== 'AbortError') say('Sharing did not work here. Use “Save my page” instead.'); });
+});
+
+/* read-only hooks for the local end-to-end check */
+window.__bk = {asText: asText, buildIcs: buildIcs, state: function(){ return state; }, go: go, cur: function(){ return cur; },
+  weights: function(){ return [wL, wR, wZ, +angle.toFixed(2)]; }};
+})();
+</script>
+</body>
+</html>
